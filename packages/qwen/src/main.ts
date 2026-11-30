@@ -7,6 +7,13 @@
  */
 
 import { runCli } from '@qwen-code/cli';
+import { prepareLegacyTranscripts } from './legacy-transcript/index.js';
+
+try {
+  prepareLegacyTranscripts();
+} catch {
+  // Legacy transcript compatibility must never block CLI startup.
+}
 
 void runCli({
   defaultAuthType: 'openai',
